@@ -224,6 +224,19 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Social icons under the profile photo
+.profile .social {
+  margin-top: 0.5rem;
+
+  .contact-icons {
+    font-size: 1.5rem;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+}
+
 .wechat-modal {
   display: none;
   position: fixed;
