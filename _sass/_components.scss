@@ -237,6 +237,33 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+// Embedded X posts on the posts page: one centered column, newest first
+.x-posts {
+  max-width: 550px;
+  margin: 0 auto;
+
+  .x-post {
+    margin-bottom: 1.5rem;
+  }
+
+  .x-post-repost {
+    font-size: 0.8rem;
+    color: var(--global-text-color-light);
+    margin-bottom: -0.25rem;
+  }
+
+  .twitter-tweet {
+    margin: 0.5rem 0 !important;
+  }
+
+  // Shown only until X's script swaps in the card (or if it can't load)
+  blockquote.twitter-tweet {
+    font-size: 0.9rem;
+    border-left: 2px solid var(--global-divider-color);
+    padding-left: 0.75rem;
+  }
+}
+
 .wechat-modal {
   display: none;
   position: fixed;

@@ -60,6 +60,8 @@ on:
       - "!INSTALL.md"
       - "!README.md"
   workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *" # refresh the X posts page every 6 hours
 
 permissions:
   contents: write
@@ -88,6 +90,9 @@ jobs:
           valueFile: "_config.yml"
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
+      - name: Fetch X posts 🐦
+        continue-on-error: true # keep the committed list if the fetch fails
+        run: python3 bin/fetch_x_posts.py
       - name: Install and Build 🔧
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
