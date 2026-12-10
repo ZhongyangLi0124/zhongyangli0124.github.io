@@ -12,9 +12,6 @@ nav_order: 1
 <div class="x-posts">
   {% for post in site.data.x_posts %}
     <div class="x-post">
-      {% if post.repost %}
-        <div class="x-post-repost"><i class="fa-solid fa-retweet"></i> Reposted</div>
-      {% endif %}
       <blockquote class="twitter-tweet" data-dnt="true">
         <p>{{ post.text | truncate: 280 | escape | newline_to_br }}</p>
         &mdash; {{ post.author_name | escape }} (@{{ post.author_handle }})
