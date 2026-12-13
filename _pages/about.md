@@ -20,6 +20,8 @@ x_posts:
 social: true 
 ---
 
-Hi! I am a first-year CS PhD student at [**Ohio State University**](https://www.osu.edu/), advised by Prof. [Huan Sun](https://u.osu.edu/ihudas/people/) and working with [**OSU NLP**](https://x.com/osunlp?lang=en). Previously, I was a Master's student at [**Johns Hopkins University**](https://www.jhu.edu/), advised by Prof. [Ashutosh Dutta](https://ashutoshdutta.org/), and a research intern at the [**University of Maryland, College Park**](https://www.umd.edu/), working with Prof. [Tianyi Zhou](https://tianyizhou.github.io/). My research centers on efficient foundation models. I have worked on **Mixture-of-Experts (MoE)** and **Test-Time Adaptation**, and I am currently focusing on **Loop Transformers** and **AI Agents**. I am open to research collaborations and internship opportunities. Feel free to reach out!
+Hi! I am a first-year CS PhD student at [**Ohio State University**](https://www.osu.edu/), advised by Prof. [Huan Sun](https://u.osu.edu/ihudas/people/) and working with [**OSU NLP**](https://x.com/osunlp?lang=en). Previously, I was a Master's student at [**Johns Hopkins University**](https://www.jhu.edu/), advised by Prof. [Ashutosh Dutta](https://ashutoshdutta.org/), and a research intern at the [**University of Maryland, College Park**](https://www.umd.edu/), working with Prof. [Tianyi Zhou](https://tianyizhou.github.io/). My research centers on efficient foundation models. I have worked on **Mixture-of-Experts (MoE)** and **Test-Time Adaptation**, and I am currently focusing on **Loop Transformers** and **AI Agents**.
+
+I am open to research collaborations and internship opportunities. Feel free to reach out!
 
 <div style="clear: both;"></div>
