@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-🎉 Our paper **"QUEST: Training Frontier Deep Research Agents with Fully Synthetic Tasks"** has been accepted to **NeurIPS 2026**! [[paper](https://arxiv.org/abs/2605.24218)]
+🎉 Our paper **"QUEST: Training Frontier Deep Research Agents with Fully Synthetic Tasks"** has been accepted to **NeurIPS 2026**!
