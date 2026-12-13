@@ -412,7 +412,7 @@ ninja.data = [{
           section: "News",},{id: "news-started-my-phd-journey-at-osu-nlp-excited-for-this-new-chapter",
           title: '🎓 Started my PhD journey at OSU NLP. Excited for this new chapter!...',
           description: "",
-          section: "News",},{id: "news-our-paper-quest-training-frontier-deep-research-agents-with-fully-synthetic-tasks-has-been-accepted-to-neurips-2026-paper",
+          section: "News",},{id: "news-our-paper-quest-training-frontier-deep-research-agents-with-fully-synthetic-tasks-has-been-accepted-to-neurips-2026",
           title: '🎉 Our paper “QUEST: Training Frontier Deep Research Agents with Fully Synthetic Tasks”...',
           description: "",
           section: "News",},{id: "projects-project-1",
