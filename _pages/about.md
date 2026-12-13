@@ -16,7 +16,7 @@ announcements:
 
 selected_papers: true 
 x_posts:
-  limit: 3 # newest X posts shown on the homepage; all are on /posts/
+  limit: 3 # newest X posts shown on the homepage; "See all posts" links to the X profile
 social: true 
 ---
 

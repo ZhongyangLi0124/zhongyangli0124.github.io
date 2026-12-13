@@ -81,9 +81,9 @@ layout: default
     <!-- X posts in a right-hand column, top level with the photo (below the main content on narrow screens) -->
     <aside class="about-x-posts">
     {% include x_posts.liquid limit=page.x_posts.limit %}
-    {% if site.data.x_posts.size > page.x_posts.limit %}
-      <p class="x-posts-more"><a href="{{ '/posts/' | relative_url }}">See all posts &rarr;</a></p>
-    {% endif %}
+    <p class="x-posts-more">
+      <a href="https://x.com/{{ site.data.socials.x_username }}" target="_blank" rel="noopener noreferrer">See all posts &rarr;</a>
+    </p>
     </aside>
   {% endif %}
   </div>
