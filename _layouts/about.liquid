@@ -1,6 +1,10 @@
 ---
 layout: default
 ---
+{% if page.x_posts and site.data.x_posts and site.data.x_posts.size > 0 %}
+  {% assign show_x_posts = true %}
+{% endif %}
+<div class="about-row{% if show_x_posts %} with-x-posts{% endif %}">
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
@@ -68,19 +72,22 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
-    <!-- X posts (newest few; the full list is on /posts/) -->
-    {% if page.x_posts and site.data.x_posts and site.data.x_posts.size > 0 %}
-      <h2>
-        <a href="{{ '/posts/' | relative_url }}" style="color: inherit">posts</a>
-      </h2>
-      {% include x_posts.liquid limit=page.x_posts.limit %}
-      {% if site.data.x_posts.size > page.x_posts.limit %}
-        <p class="x-posts-more"><a href="{{ '/posts/' | relative_url }}">See all posts &rarr;</a></p>
-      {% endif %}
-    {% endif %}
-
     {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
       {% include newsletter.liquid center=true %}
     {% endif %}
   </article>
+</div>
+
+{% if show_x_posts %}
+  <!-- X posts in a right-hand column (below the main content on narrow screens) -->
+  <aside class="about-x-posts">
+    <h2>
+      <a href="{{ '/posts/' | relative_url }}" style="color: inherit">posts</a>
+    </h2>
+    {% include x_posts.liquid limit=page.x_posts.limit %}
+    {% if site.data.x_posts.size > page.x_posts.limit %}
+      <p class="x-posts-more"><a href="{{ '/posts/' | relative_url }}">See all posts &rarr;</a></p>
+    {% endif %}
+  </aside>
+{% endif %}
 </div>
