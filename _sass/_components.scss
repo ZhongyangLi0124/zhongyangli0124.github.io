@@ -298,18 +298,19 @@ ul.task-list input[type="checkbox"] {
   .about-row.with-x-posts {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 340px;
-    column-gap: 2.5rem;
+    column-gap: 4rem;
     align-items: start;
   }
 }
 
 .about-x-posts {
-  h2 {
-    margin-top: 0.5rem;
-  }
-
   .x-posts .x-post {
     margin-bottom: 1rem;
+  }
+
+  // Line the first post up with the top of the profile photo
+  .x-posts .x-post:first-child .twitter-tweet {
+    margin-top: 0 !important;
   }
 }
 

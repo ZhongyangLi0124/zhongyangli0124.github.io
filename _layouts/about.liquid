@@ -4,7 +4,6 @@ layout: default
 {% if page.x_posts and site.data.x_posts and site.data.x_posts.size > 0 %}
   {% assign show_x_posts = true %}
 {% endif %}
-<div class="about-row{% if show_x_posts %} with-x-posts{% endif %}">
 <div class="post">
   <header class="post-header">
     <h1 class="post-title">
@@ -18,6 +17,7 @@ layout: default
     <p class="desc">{{ page.subtitle }}</p>
   </header>
 
+  <div class="about-row{% if show_x_posts %} with-x-posts{% endif %}">
   <article>
     {% if page.profile %}
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
@@ -76,18 +76,15 @@ layout: default
       {% include newsletter.liquid center=true %}
     {% endif %}
   </article>
-</div>
 
-{% if show_x_posts %}
-  <!-- X posts in a right-hand column (below the main content on narrow screens) -->
-  <aside class="about-x-posts">
-    <h2>
-      <a href="{{ '/posts/' | relative_url }}" style="color: inherit">posts</a>
-    </h2>
+  {% if show_x_posts %}
+    <!-- X posts in a right-hand column, top level with the photo (below the main content on narrow screens) -->
+    <aside class="about-x-posts">
     {% include x_posts.liquid limit=page.x_posts.limit %}
     {% if site.data.x_posts.size > page.x_posts.limit %}
       <p class="x-posts-more"><a href="{{ '/posts/' | relative_url }}">See all posts &rarr;</a></p>
     {% endif %}
-  </aside>
-{% endif %}
+    </aside>
+  {% endif %}
+  </div>
 </div>

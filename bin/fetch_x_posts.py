@@ -2,7 +2,8 @@
 """Fetch the posts an X account wrote itself into _data/x_posts.json.
 
 Kept: its own posts, including quote posts (a repost with added text).
-Dropped: plain reposts and replies.
+Dropped: plain reposts and replies (each new post is looked up once to make sure
+it is not a reply, since the profile listing does not always say so).
 
 X's own timeline widget shows nothing to logged-out visitors, so the posts page
 instead embeds each post on its own. This script collects the post list from the
@@ -109,12 +110,45 @@ def previous():
         return []
 
 
+STATUS = "https://api.fxtwitter.com/2/status/{}"
+
+
+def is_reply(post_id, tries=6):
+    """True/False from the single-post lookup, which (unlike the profile listing)
+    reliably says whether a post is a reply. None if the lookup keeps failing."""
+    for i in range(tries):
+        try:
+            status = get_json(STATUS.format(post_id)).get("status") or {}
+            return bool(status.get("replying_to"))
+        except (urllib.error.URLError, TimeoutError, ValueError):
+            time.sleep(min(3 * (i + 1), 15))
+    return None
+
+
 def main():
     posts, complete = fetch()
+    prev = previous()
     if not complete:
         # Never let a failed fetch shrink the page: add back what we already had.
         have = {p["id"] for p in posts}
-        posts += [p for p in previous() if p["id"] not in have]
+        posts += [p for p in prev if p["id"] not in have]
+
+    # Keep only top-level posts. Posts checked on an earlier run are remembered.
+    checked = {p["id"] for p in prev if p.get("checked")}
+    kept = []
+    for p in posts:
+        if p["id"] in checked:
+            kept.append({**p, "checked": True})
+            continue
+        reply = is_reply(p["id"])
+        if reply is None:
+            print(f"fetch_x_posts: could not check {p['id']}, leaving it out this time", file=sys.stderr)
+        elif reply:
+            print(f"fetch_x_posts: {p['id']} is a reply, leaving it out", file=sys.stderr)
+        else:
+            kept.append({**p, "checked": True})
+    posts = kept
+
     if not posts:
         sys.exit("fetch_x_posts: got no posts, keeping the existing file")
     posts.sort(key=lambda p: int(p["id"]), reverse=True)  # post ids grow with time
