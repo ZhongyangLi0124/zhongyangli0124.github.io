@@ -250,12 +250,42 @@ ul.task-list input[type="checkbox"] {
     margin: 0.5rem 0 !important;
   }
 
-  // Shown only until X's script swaps in the card (or if it can't load)
+  // Plain card shown until X's script swaps in its own (or if it can't load)
   blockquote.twitter-tweet {
-    font-size: 0.9rem;
-    border-left: 2px solid var(--global-divider-color);
-    padding-left: 0.75rem;
+    font-size: 0.95rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+
+    p {
+      margin: 0.5rem 0;
+    }
+
+    .x-post-head {
+      display: flex;
+      gap: 0.35rem;
+      align-items: baseline;
+
+      .x-post-handle {
+        color: var(--global-text-color-light);
+      }
+
+      .fa-x-twitter {
+        margin-left: auto;
+      }
+    }
+
+    > a {
+      font-size: 0.85rem;
+      color: var(--global-text-color-light);
+    }
   }
+}
+
+.x-posts-more {
+  max-width: 550px;
+  margin: 0 auto;
+  text-align: right;
 }
 
 .wechat-modal {

@@ -1,0 +1,64 @@
+{% comment %}
+  X posts from _data/x_posts.json (refreshed by bin/fetch_x_posts.py on every deploy).
+  Each post is first shown as a plain card that is part of the page, so it appears
+  instantly. X's widget script loads only after the page has finished loading and the
+  visitor scrolls near the posts; it then swaps each card for X's own embed.
+  Pass limit=N to show only the newest N posts.
+{% endcomment %}
+{% if include.limit %}
+  {% assign x_posts = site.data.x_posts | slice: 0, include.limit %}
+{% else %}
+  {% assign x_posts = site.data.x_posts %}
+{% endif %}
+<div class="x-posts">
+  {% for post in x_posts %}
+    <div class="x-post">
+      <blockquote class="twitter-tweet" data-dnt="true">
+        <div class="x-post-head">
+          <b>{{ post.author_name | escape }}</b> <span class="x-post-handle">@{{ post.author_handle }}</span>
+          <i class="fa-brands fa-x-twitter"></i>
+        </div>
+        <p>{{ post.text | truncate: 280 | escape | newline_to_br }}</p>
+        <a href="{{ post.url }}" target="_blank" rel="noopener noreferrer">{{ post.date }}</a>
+      </blockquote>
+    </div>
+  {% endfor %}
+</div>
+<script>
+  (function () {
+    var box = document.currentScript.previousElementSibling;
+    var theme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    box.querySelectorAll(".twitter-tweet").forEach(function (el) {
+      el.setAttribute("data-theme", theme);
+    });
+    function loadX() {
+      if (window.twttr && window.twttr.widgets) {
+        window.twttr.widgets.load(box);
+        return;
+      }
+      if (document.getElementById("x-widgets-js")) return;
+      var s = document.createElement("script");
+      s.id = "x-widgets-js";
+      s.async = true;
+      s.src = "https://platform.twitter.com/widgets.js";
+      s.charset = "utf-8";
+      document.body.appendChild(s);
+    }
+    function watch() {
+      if (!("IntersectionObserver" in window)) return loadX();
+      var io = new IntersectionObserver(
+        function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) {
+            io.disconnect();
+            loadX();
+          }
+        },
+        { rootMargin: "400px 0px" }
+      );
+      io.observe(box);
+    }
+    // Wait until the rest of the page has loaded, so X never slows it down.
+    if (document.readyState === "complete") watch();
+    else window.addEventListener("load", watch);
+  })();
+</script>

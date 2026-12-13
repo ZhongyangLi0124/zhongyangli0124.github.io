@@ -15,6 +15,8 @@ announcements:
   limit: # leave blank to include all the news in the `_news`
 
 selected_papers: true 
+x_posts:
+  limit: 3 # newest X posts shown on the homepage; all are on /posts/
 social: true 
 ---
 

@@ -1,0 +1,6 @@
+---
+permalink: /assets/json/x_posts.json
+layout: null
+sitemap: false
+---
+{{ site.data.x_posts | jsonify }}
