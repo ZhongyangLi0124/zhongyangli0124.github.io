@@ -1,5 +1,23 @@
 [
   {
+    "id": "2132677662044762305",
+    "url": "https://x.com/ZhongyangLi0124/status/2132677662044762305",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Elon just confirmed xAI's 1.8T model is looped. That's the first trillion-scale model confirmed to loop.\n\nUntil now a lot of looped models came from Chinese labs, like GLM-5.4 and ByteDance's Ouro. I figured that was about GPUs. If you can't get more chips, you run the same layers twice instead of training a bigger model.\n\nBut xAI has more GPUs than almost anyone, and they're looping too. So looping probably buys more than saved compute.\n\nWhat looping is known to help with:\n\n1. Better use of what the model already knows (Ouro, GLM-5.4)\n2. Shorter answers with less backtracking (Thinking Machines)\n3. More out of the same training data (Thinking Machines)",
+    "date": "December 15, 2026",
+    "checked": true
+  },
+  {
+    "id": "2132258835431637041",
+    "url": "https://x.com/ZhongyangLi0124/status/2132258835431637041",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "We often use perplexity to decide which model setting is better. On Inkling 2 Mini, that stops working after post-training.\n\nPerplexity measures how surprised a model is by a piece of text. Lower is usually better, so we can pick the model setting with the lowest perplexity.\n\nOn GSM8K, the post-trained Inkling 2 Mini gets 96% at 3 loops and 93% at 6 loops. At 1, 2, 4 or 5 loops it never gets above 22%. So 3 and 6 are the right picks.\n\nOn the base model, perplexity picks 3 or 6 for 96% of questions. After post-training, it does that for only 36% of questions, and its most common pick is 5 loops.\n\nI think the reason is overconfidence. After post-training, the model at 3 loops is very sure of every next word, so any wording that's different from its own costs a lot. At 5 loops it's less sure of everything, so the same differences cost less. Its perplexity looks better even though it gets most of the problems wrong.",
+    "date": "December 13, 2026",
+    "checked": true
+  },
+  {
     "id": "2131899831375282246",
     "url": "https://x.com/ZhongyangLi0124/status/2131899831375282246",
     "author_name": "Zhongyang Li",
