@@ -1,5 +1,14 @@
 [
   {
+    "id": "2133024204215701999",
+    "url": "https://x.com/ZhongyangLi0124/status/2133024204215701999",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Post-training is what makes Inkling 2 Mini's loop cycle every 3 passes, and the cycle shows up early. Just 40% of the way from Base to post-trained, it's already there.\n\nLast time I showed that if you run the loop 30 times, Base settles down while the post-trained model repeats every 3 loops.\n\nTo find out where the cycle comes from, I linearly interpolated the weights from Base to post-trained (0%, 20%, 40%, … 100%) and ran 30 loops at each point.\n\nMy guess was that the message gate shuts after loop 3, so loop 4 starts over. But the gate barely changes, and loop 4 doesn't redo loop 1. What changes is how the loop reacts to the previous loop's message. The point it used to settle on becomes unstable, and it falls into a 3-step orbit.",
+    "date": "December 16, 2026",
+    "checked": true
+  },
+  {
     "id": "2132677662044762305",
     "url": "https://x.com/ZhongyangLi0124/status/2132677662044762305",
     "author_name": "Zhongyang Li",
