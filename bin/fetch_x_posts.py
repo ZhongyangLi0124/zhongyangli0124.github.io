@@ -9,8 +9,10 @@ X's own timeline widget shows nothing to logged-out visitors, so the posts page
 instead embeds each post on its own. This script collects the post list from the
 public FxTwitter API (https://github.com/FxEmbed/FxEmbed), which needs no key.
 
-If the API fails partway, the result is merged with the list the live site was
-last built with, so a bad fetch never removes posts from the page.
+The result is always merged with the list already in the repo, so a bad or
+partial fetch never removes posts from the page. The workflow
+.github/workflows/x-posts.yml runs this every 30 minutes and commits the file
+when it changes; a deleted post has to be removed from the file by hand.
 
 Usage: python3 bin/fetch_x_posts.py [screen_name]
 """
@@ -27,8 +29,6 @@ from pathlib import Path
 SCREEN_NAME = sys.argv[1] if len(sys.argv) > 1 else "ZhongyangLi0124"
 OUT = Path(__file__).resolve().parent.parent / "_data" / "x_posts.json"
 API = "https://api.fxtwitter.com/2/profile/{}/statuses?count=50"
-# The list the live site was last built with (published by assets/json/x_posts.json)
-LIVE = "https://zhongyangli0124.github.io/assets/json/x_posts.json"
 MAX_PAGES = 20
 HEADERS = {"User-Agent": "personal-homepage-x-posts"}
 
@@ -96,14 +96,7 @@ def fetch():
 
 
 def previous():
-    """The last known list: the one on the live site, else the one in the repo."""
-    try:
-        live = get_json(LIVE)
-        if isinstance(live, list):
-            print(f"fetch_x_posts: live site has {len(live)} posts", file=sys.stderr)
-            return live
-    except Exception as e:
-        print(f"fetch_x_posts: could not read the live list: {e}", file=sys.stderr)
+    """The list already in the repo."""
     try:
         return json.loads(OUT.read_text())
     except Exception:
@@ -128,10 +121,10 @@ def is_reply(post_id, tries=6):
 def main():
     posts, complete = fetch()
     prev = previous()
-    if not complete:
-        # Never let a failed fetch shrink the page: add back what we already had.
-        have = {p["id"] for p in posts}
-        posts += [p for p in prev if p["id"] not in have]
+    print(f"fetch_x_posts: fetched {len(posts)} posts ({'full' if complete else 'partial'}), repo has {len(prev)}")
+    # Never let a failed or short fetch shrink the page: add back what we already had.
+    have = {p["id"] for p in posts}
+    posts += [p for p in prev if p["id"] not in have]
 
     # Keep only top-level posts. Posts checked on an earlier run are remembered.
     checked = {p["id"] for p in prev if p.get("checked")}
@@ -150,10 +143,12 @@ def main():
     posts = kept
 
     if not posts:
-        sys.exit("fetch_x_posts: got no posts, keeping the existing file")
+        print("fetch_x_posts: got no posts, keeping the existing file")
+        return
     posts.sort(key=lambda p: int(p["id"]), reverse=True)  # post ids grow with time
+    new = [p["id"] for p in posts if p["id"] not in {q["id"] for q in prev}]
     OUT.write_text(json.dumps(posts, ensure_ascii=False, indent=2) + "\n")
-    print(f"fetch_x_posts: wrote {len(posts)} posts ({'full' if complete else 'merged'}) to {OUT}")
+    print(f"fetch_x_posts: wrote {len(posts)} posts to {OUT}, new: {new or 'none'}")
 
 
 if __name__ == "__main__":
