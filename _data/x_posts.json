@@ -1,5 +1,14 @@
 [
   {
+    "id": "2133342045863354585",
+    "url": "https://x.com/ZhongyangLi0124/status/2133342045863354585",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Loops can't replace chain of thought yet.\n\nA lot of people now say that once models can loop, CoT isn't needed anymore. The model can just loop and think silently. That's not what the data shows so far.\n\nI tested Thinking Machines' looped model (varloop) on multi-hop lookup, a classic reasoning test used in many looped transformer papers. Each step depends on the answer from the step before.\n\nWithout CoT, extra loops help for 2 steps. After that, it's guessing no matter how many loops you run.\n\nWith a short CoT and just 1 loop, it's still above 90% at 8 steps.\n\nFor now, loops only help on short problems. When the reasoning gets longer, the model still needs to write it out.",
+    "date": "December 16, 2026",
+    "checked": true
+  },
+  {
     "id": "2133024204215701999",
     "url": "https://x.com/ZhongyangLi0124/status/2133024204215701999",
     "author_name": "Zhongyang Li",
