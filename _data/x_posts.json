@@ -1,5 +1,14 @@
 [
   {
+    "id": "2133685002139267296",
+    "url": "https://x.com/ZhongyangLi0124/status/2133685002139267296",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Do loops really save reasoning tokens?\n\nThinking Machines showed that running their looped model for 5 loops instead of 1 cuts its thinking on GPQA by more than half. People now take reasoning token efficiency as a sign that a model loops.\n\nI checked two open looped models on GPQA Diamond.\n\nIn Thinking Machines' varloop, going from 1 to 2 loops cuts thinking by 36%. Its 1-loop mode was never post-trained.\n\nNVIDIA's Dory was trained at every loop count. The same step cuts thinking by only 9%.\n\nIn both, about 2/3 of what goes away is hesitation and backtracking (\"wait\", \"actually\", \"let me check\"). The untrained 1-loop varloop just second-guesses itself a lot more. So the big saving mostly comes from fixing a weak 1-loop mode. It isn't direct evidence that loops save reasoning tokens.",
+    "date": "December 17, 2026",
+    "checked": true
+  },
+  {
     "id": "2133342045863354585",
     "url": "https://x.com/ZhongyangLi0124/status/2133342045863354585",
     "author_name": "Zhongyang Li",
