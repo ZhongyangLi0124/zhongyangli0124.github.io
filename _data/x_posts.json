@@ -1,5 +1,14 @@
 [
   {
+    "id": "2134096124478693416",
+    "url": "https://x.com/ZhongyangLi0124/status/2134096124478693416",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Extra loops don't just make a looped model more accurate. They may also keep making it safer.\n\nOn most tasks the gains from looping stop around the trained loop count. On hard math, Thinking Machines' varloop scores 91–92% at 3, 4 and 5 loops.\n\nBut safety kept improving. I tested it with Best-of-N jailbreaking, a standard attack that scrambles the letters and caps of a harmful request and retries up to 128 times.\n\n28% of the requests got through at 1 loop, 21% at 3 loops and 17% at 5 loops. With more loops the model reads through the noise more often, sees what is being asked and refuses (70% → 80% of replies).\n\nByteDance's Ouro shows the same trend on plain harmful requests, even past its trained loop count (33% → 27% from 4 to 8 loops).",
+    "date": "December 19, 2026",
+    "checked": true
+  },
+  {
     "id": "2133685002139267296",
     "url": "https://x.com/ZhongyangLi0124/status/2133685002139267296",
     "author_name": "Zhongyang Li",
