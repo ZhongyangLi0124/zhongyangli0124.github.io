@@ -1,5 +1,14 @@
 [
   {
+    "id": "2134479170268729438",
+    "url": "https://x.com/ZhongyangLi0124/status/2134479170268729438",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Building a 3.6T looped model is amazing🤯 The first thing that came to my mind was latency. A model this big, with this many users sending requests at once. How much extra does looping cost?\n\nxAI will absolutely have a team dedicated to optimizing this, and there are already many ways to improve efficiency, like sharing the KV cache across loops or quantizing it. But I wanted to see the baseline, so I tested 3 open looped models in their default setup and measured how many users one GPU can serve at once.\n\nThe main issue is the KV cache. By default these models keep a separate KV cache for every loop. More loops means more memory per request, so fewer users fit on the GPU at the same time.\n\nOn one A100, Ouro fits 112 users at 1 loop but only 27 at 4 loops. Dory goes from 279 to 103. Fewer users per batch means higher latency under load. With 256 users at once, Ouro at 4 loops is 5.6× slower, versus 3.9× for a single user.\n\nThis part can be fixed. Dory has an option to keep only the last loop's cache, and with it Dory still fits 275 users at 4 loops. Dory wasn't trained this way, though, so this only shows the memory side, not whether the answers stay as good.\n\nSo the extra layers are a fixed cost, but the KV cache cost under load is an engineering problem.",
+    "date": "December 20, 2026",
+    "checked": true
+  },
+  {
     "id": "2134096124478693416",
     "url": "https://x.com/ZhongyangLi0124/status/2134096124478693416",
     "author_name": "Zhongyang Li",
