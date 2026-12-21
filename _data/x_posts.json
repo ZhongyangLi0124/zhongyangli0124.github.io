@@ -1,5 +1,14 @@
 [
   {
+    "id": "2134825346121781473",
+    "url": "https://x.com/ZhongyangLi0124/status/2134825346121781473",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Loop ➕ MoE is becoming a common design. Inkling 2 Mini and GLM-5.4 both do it. The idea is that looping alone just repeats the same layers, but with MoE each loop can pick different experts, so the same layers can do different work each time.\n\nDoes that actually matter? I tested Inkling 2 Mini on GSM8K.\n\nEach looped layer has 128 experts, and each loop picks 8 of them for a token. The loops do pick different experts. Together the 3 loops use about 14 different experts in that layer.\n\nIf I force loops 2 and 3 to reuse loop 1's experts, accuracy drops from 97.5% to 74.5%.\n\nPicking fewer experts barely hurts. If each loop picks 4 instead of 8, the loops still pick partly different experts, and together they use about 7. That's even fewer than the forced case, and accuracy is still 95.5%.\n\nSo it seems to matter less how many experts each loop uses, and more that each loop gets to pick its own.",
+    "date": "December 21, 2026",
+    "checked": true
+  },
+  {
     "id": "2134479170268729438",
     "url": "https://x.com/ZhongyangLi0124/status/2134479170268729438",
     "author_name": "Zhongyang Li",
