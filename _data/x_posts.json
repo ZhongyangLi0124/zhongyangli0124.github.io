@@ -1,5 +1,14 @@
 [
   {
+    "id": "2135195397731553338",
+    "url": "https://x.com/ZhongyangLi0124/status/2135195397731553338",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Yesterday I showed that in a looped MoE, the loops don't pick exactly the same experts. Then I wondered what this looks like on different tasks🤔\n\nSo I gave Inkling 2 Mini some questions from GSM8K, HumanEval and MMLU, plus some Wikipedia passages, and checked which experts get picked in the last looped layer. Each thin column in the figure is one expert, and darker means it's used more.\n\nIn loop1, math, coding, Q&A and wiki mostly use the same experts. In loop2 they all switch to another group. In loop3 they switch again, and this is where the tasks start to look different from each other.\n\nSo the three loops pick very different experts. But inside one loop, the different tasks don't differ nearly as much.",
+    "date": "December 22, 2026",
+    "checked": true
+  },
+  {
     "id": "2134825346121781473",
     "url": "https://x.com/ZhongyangLi0124/status/2134825346121781473",
     "author_name": "Zhongyang Li",
