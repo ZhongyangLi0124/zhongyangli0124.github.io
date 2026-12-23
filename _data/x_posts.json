@@ -1,5 +1,14 @@
 [
   {
+    "id": "2135568569513447800",
+    "url": "https://x.com/ZhongyangLi0124/status/2135568569513447800",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Can we delete part of what a model knows and keep how it thinks?\n\nYesterday this thread got a lot of attention. The author cut about 97% of the MoE neurons out of a 35B Qwen model with no retraining. The small model forgets trivia but can still do some reasoning tasks.\n\nWhat the thread doesn't show is how much knowledge and how much reasoning you actually lose, or whether deleting at random would do the same. So I measured both. Qwen3-30B has 128 experts in each layer. I deleted half of them in three different ways and asked the same math and trivia questions.\n\nA random half keeps 21% of the math score and 11% of the trivia score.\n\nThe half used most on math keeps 99% of math but only 32% of trivia.\n\nThe half used most on trivia keeps 80% of trivia but only 1% of math.\n\nBut we can't delete too much, though. When I delete 75% of the experts, math is gone no matter how I pick.\n\nSo the answer is yes. If we choose carefully what to delete, a model can forget most of its trivia and still do math just as well.",
+    "date": "December 23, 2026",
+    "checked": true
+  },
+  {
     "id": "2135195397731553338",
     "url": "https://x.com/ZhongyangLi0124/status/2135195397731553338",
     "author_name": "Zhongyang Li",
