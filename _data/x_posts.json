@@ -1,5 +1,14 @@
 [
   {
+    "id": "2135896847579594990",
+    "url": "https://x.com/ZhongyangLi0124/status/2135896847579594990",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "What changes inside a model when you teach it to loop?\n\nGLM-5.4's weights came out today, so I compared them with GLM-5.3, layer by layer. The figure shows how much the normalization weights in each layer changed.\n\nThe light line is 5.2 to 5.3. It's the same base model with more post-training, so after the first few layers almost nothing moves.\n\nThe dark line is 5.3 to 5.4, where the middle 28 layers now run twice. You can see exactly where the loop ends. Layer 54, the last looped layer, changed by 9%. Layer 55, right after it, changed by only 3%.\n\nI think this makes sense. Layer 54 used to pass its output only to layer 55. Now that output also goes back to layer 27 for the second loop, so the end of the loop has a new job to learn. The layers after it mostly keep their old one.\n\nThe dip in the middle of the loop is interesting too. It's where the change switches direction. Before the dip the weights mostly got smaller, and after it they mostly got bigger. My guess is that the start of the loop learned to be more careful, because it now also has to read the loop's own output, and the end learned to push harder, because what it writes now gets used twice.",
+    "date": "December 24, 2026",
+    "checked": true
+  },
+  {
     "id": "2135568569513447800",
     "url": "https://x.com/ZhongyangLi0124/status/2135568569513447800",
     "author_name": "Zhongyang Li",
