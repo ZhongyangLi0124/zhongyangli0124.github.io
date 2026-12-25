@@ -1,5 +1,14 @@
 [
   {
+    "id": "2136292488268706095",
+    "url": "https://x.com/ZhongyangLi0124/status/2136292488268706095",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Elon just said the looped 1.8T beat the unlooped 1.7T by a lot, so xAI switched and the looped one will be Grok 4.8.\n\nLoops are known to help with reasoning, but they don't add knowledge. So when a looped model answers a trivia question, which loop does the knowledge come from?\n\nMy first guess was loop 1. Look up the facts first, then use the other loops to think🤔\n\nI tested it on Inkling 2 Mini, which loops its middle layers 3 times. Each looped layer has 128 experts, and I found the 16 it leans on most for trivia. Then I let it use them in only one of the three loops and asked 500 questions from PopQA.\n\nWith the trivia experts on in every loop, it gets 33%. With them off everywhere, 19%.\n\nOnly in loop 1, it gets 20%, so they barely help there. Only in loop 2, 23%. Only in loop 3, 29%.\n\nSo it's the opposite of what I guessed. The last loop is where these experts help the most.\n\nI think this makes sense. In Gemma 4, which doesn't loop, the trivia experts also matter most in the deeper layers. My guess is the early loops work out what the question is asking, and the facts come in near the end.",
+    "date": "December 25, 2026",
+    "checked": true
+  },
+  {
     "id": "2135896847579594990",
     "url": "https://x.com/ZhongyangLi0124/status/2135896847579594990",
     "author_name": "Zhongyang Li",
