@@ -1,5 +1,14 @@
 [
   {
+    "id": "2136629924769280489",
+    "url": "https://x.com/ZhongyangLi0124/status/2136629924769280489",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Elon says you can set how many loops Grok runs, 1, 2 or more, to pick how hard it thinks.\n\nBut does every token need the same number of loops? I tried one rule on GSM8K with an open looped model, varloop, which runs 3 loops. Stop as soon as the model is 95% sure of the next token.\n\nBy my estimate, it needed 1.79 loops per token instead of 3. That's about 30% less compute, and only 1 in 5,000 tokens changed.\n\n88% of numbers were done after one loop. Words like \"Next\" that start a new step needed more.",
+    "date": "December 26, 2026",
+    "checked": true
+  },
+  {
     "id": "2136292488268706095",
     "url": "https://x.com/ZhongyangLi0124/status/2136292488268706095",
     "author_name": "Zhongyang Li",
