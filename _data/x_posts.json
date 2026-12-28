@@ -1,5 +1,23 @@
 [
   {
+    "id": "2137353732425679050",
+    "url": "https://x.com/ZhongyangLi0124/status/2137353732425679050",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "AI used to be one model per task. Then ChatGPT came, and one model did everything. I think the next step is both.\n\nYou talk to one general model, and it builds small expert programs for the jobs that keep coming up.\n\nAnd what it builds can be better than the model itself, and far cheaper to run. In Jiayi's Go experiment, the model won 19% of its games. The program it wrote won 75%, without using a single token to play.\n\nCoding agents keep making these programs easier to build, so we'll see a lot more of them. The model stays general and can take on all kinds of tasks, while these expert programs make the whole system more capable and more efficient.",
+    "date": "December 28, 2026",
+    "checked": true
+  },
+  {
+    "id": "2137033191437267110",
+    "url": "https://x.com/ZhongyangLi0124/status/2137033191437267110",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Totally agree dynamic looping is next.\n\nWith Thinking Machines' varloop model, the best number of loops differs from benchmark to benchmark. It differs inside a benchmark too. On MMLU-Pro, 32% of questions are right from loop 1 on, while another 18% only get there with more loops.\n\nThe hard part is telling which is which in advance.",
+    "date": "December 27, 2026",
+    "checked": true
+  },
+  {
     "id": "2136629924769280489",
     "url": "https://x.com/ZhongyangLi0124/status/2136629924769280489",
     "author_name": "Zhongyang Li",
