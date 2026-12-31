@@ -1,5 +1,41 @@
 [
   {
+    "id": "2138456284986802598",
+    "url": "https://x.com/ZhongyangLi0124/status/2138456284986802598",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "a few more loops then we're at Grok 6🤣",
+    "date": "December 31, 2026",
+    "checked": true
+  },
+  {
+    "id": "2138408135136088326",
+    "url": "https://x.com/ZhongyangLi0124/status/2138408135136088326",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Heard GLM-5.5 may drop the loop because it's too slow. Now I'm curious if Elon's next 3.6T looped model will run into the same problem🤔\n\nI tested a small one, NVIDIA's Dory 4B, on GPQA. I compared running 2 loops with running 1 loop but answering 3 times in parallel and voting.\n\nBoth gain about 5 points over a single 1-loop answer. I estimate 2 loops take 1.4× the time and 1.5× the compute. Voting takes only 1.15× the time, but 3× the compute.\n\nSo looping may be slower, but it still looks like the cheaper way to get the same gain.",
+    "date": "December 30, 2026",
+    "checked": true
+  },
+  {
+    "id": "2138127794886373437",
+    "url": "https://x.com/ZhongyangLi0124/status/2138127794886373437",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "There may be no strict \"no reasoning\" mode？\n\nI set reasoning effort to \"none\" on Thinking Machines' varloop and skipped its thinking block. It still reasoned, just in the answer.\n\nIt did this on 31 of 32 math problems, like this one.\n\nHow do people turn it off for no-CoT scores🤔",
+    "date": "December 30, 2026",
+    "checked": true
+  },
+  {
+    "id": "2137737556435329417",
+    "url": "https://x.com/ZhongyangLi0124/status/2137737556435329417",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "I think skills will be less about how to do things, and more about what you want.\n\nWhen skills first came out, I downloaded all kinds of them from GitHub. One for making charts, one for writing code, and I kept switching between them.\n\nNow I barely use them, and the results are still really good. The models caught up.\n\nWhat I tell my agent now is what I want, like how my slides should look and how I like my code. It figures out the rest.",
+    "date": "December 29, 2026",
+    "checked": true
+  },
+  {
     "id": "2137353732425679050",
     "url": "https://x.com/ZhongyangLi0124/status/2137353732425679050",
     "author_name": "Zhongyang Li",
