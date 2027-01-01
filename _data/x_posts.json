@@ -1,5 +1,14 @@
 [
   {
+    "id": "2138813373194338446",
+    "url": "https://x.com/ZhongyangLi0124/status/2138813373194338446",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Is Grok 5 max running an extra loop?\n\nElon said effort can set how many loops Grok runs. More loops should mean slower tokens.\n\nLow, medium and high all run at ~160 tok/s. Max drops to 118, 27% slower.\n\nI saw a similar drop on two open looped models going from 2 loops to 3🤔",
+    "date": "January 1, 2027",
+    "checked": true
+  },
+  {
     "id": "2138456284986802598",
     "url": "https://x.com/ZhongyangLi0124/status/2138456284986802598",
     "author_name": "Zhongyang Li",
