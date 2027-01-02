@@ -1,5 +1,14 @@
 [
   {
+    "id": "2139173082367414437",
+    "url": "https://x.com/ZhongyangLi0124/status/2139173082367414437",
+    "author_name": "Zhongyang Li",
+    "author_handle": "ZhongyangLi0124",
+    "text": "Grok 5's low hallucination rate may not mean it's smarter, just more careful.\n\nFrom low to max effort, it drops from 23% to 6%. But it also skips more, 35 to 48, and gets fewer right, 55 to 49 out of 100 questions.\n\nMax may also run an extra loop. Could that be why🤔\n\nData from Artificial Analysis",
+    "date": "January 2, 2027",
+    "checked": true
+  },
+  {
     "id": "2138813373194338446",
     "url": "https://x.com/ZhongyangLi0124/status/2138813373194338446",
     "author_name": "Zhongyang Li",
